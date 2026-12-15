@@ -22,25 +22,25 @@ void destroi_lista(Texto * lista){
 	free(lista);
 }
 
-int tamanho(Texto * lista){
+int tamanho_lista(Texto * lista){
 
 	return lista->livre;
 }
 
-void imprime(Texto * lista){
+void imprime_lista(Texto * lista){
 
 	int i;
 
-	printf("Lista:");
+	printf("Lista:\n");
 
 	for(i = 0; i < lista->livre; i++){
-		printf(" %s", lista->linhas[i]);
+		printf(" %s\n", lista->linhas[i]);
 	}
 
 	printf("\n");
 }
 
-int busca(Texto * lista, char* e){
+int busca_lista(Texto * lista, char* e){
 
 	int i;
 
@@ -52,7 +52,7 @@ int busca(Texto * lista, char* e){
 	return -1;
 }
 
-Boolean insere(Texto * lista, char* e, int indice){
+Boolean insere_lista(Texto * lista, char* e, int indice){
 
 	int i;
 	if(indice < 0 || indice > lista->livre) return FALSE;
@@ -77,10 +77,10 @@ Boolean insere(Texto * lista, char* e, int indice){
 	
 }
 
-Boolean remove_linha(Texto * lista, char* e){
+Boolean remove_linha_lista(Texto * lista, char* e){
 
 	int i;
-	int indice = busca(lista, e);
+	int indice = busca_lista(lista, e);
 
 	if(indice >= 0) {
 
