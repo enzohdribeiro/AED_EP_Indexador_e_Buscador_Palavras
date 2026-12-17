@@ -4,4 +4,4 @@ Indexador e buscador de palavras otimizado. Exercício de Algoritmos e Estrutura
 # compilação (alterar conforme adicionar as estruturas de dados)
 gcc lista_sequencial.c arvore_binaria.c lista_palavras.c ep.c -o ep
 # execução
-./ep 
+./ep <arquivo.txt> <estrutura>
