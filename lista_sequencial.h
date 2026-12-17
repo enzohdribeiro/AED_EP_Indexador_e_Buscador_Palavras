@@ -3,6 +3,7 @@
 #define TAMANHO_MAXIMO 100000
 
 typedef int Boolean;
+typedef int Elemento;
 
 typedef struct {
 
@@ -13,11 +14,11 @@ typedef struct {
 
 } Texto;
 
-Texto * cria_lista();
-void destroi_lista(Texto * lista);
-int tamanho_lista(Texto * lista);
-void imprime_lista(Texto * lista);
-int busca_lista(Texto * lista, char* e);
-Boolean insere_lista(Texto * lista, char* e, int indice);
-Boolean remove_linha_lista(Texto * lista, char* e);
+Texto * cria_texto();
+void destroi_texto(Texto * texto);
+int tamanho_texto(Texto * texto);
+void imprime_texto(Texto * texto);
+int busca_texto(Texto * texto, char* e);
+Boolean insere_texto(Texto * texto, char* e, int indice);
+Boolean remove_linha(Texto * texto, char* e);
 
