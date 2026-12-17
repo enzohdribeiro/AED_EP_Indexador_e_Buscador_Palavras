@@ -74,20 +74,20 @@ void display_no_arvore(No * no){
 	if(__debug__) getchar();
 }
 
-void display_arvore(Palavra * arvore){
+void display_arvore(ArvorePalavra * arvore){
 
 	display_no_arvore(arvore->raiz);
 }
 
-Palavra * cria_arvore(){
-
-	Palavra * arvore = (Palavra *) malloc (sizeof(Palavra));
-	arvore->raiz = NULL;
-	arvore->comparacoes = 0;
-	return arvore;
+ArvorePalavra * cria_arvore(){
+    ArvorePalavra * arvore = (ArvorePalavra *) malloc(sizeof(ArvorePalavra));
+    arvore->raiz = NULL;
+    arvore->total_palavras = 0;
+    arvore->comparacoes = 0;
+    return arvore;
 }
 
-void imprime_rec_arvore(Palavra * arvore, No * no){
+void imprime_rec_arvore(ArvorePalavra * arvore, No * no){
 	if(no){
 		int i; 
 		imprime_rec_arvore(arvore, no->esq);
@@ -102,14 +102,14 @@ void imprime_rec_arvore(Palavra * arvore, No * no){
 	}
 }
 
-void imprime_arvore(Palavra * arvore){
+void imprime_arvore(ArvorePalavra * arvore){
 
 	printf("\nElementos na arvore:\n");
 	imprime_rec_arvore(arvore, arvore->raiz);
 	printf("\n");
 }
 
-No * busca_bin_rec_arvore(Palavra * arvore, No * no, char* e){
+No * busca_bin_rec_arvore(ArvorePalavra * arvore, No * no, char* e){
 
 	if(no){
 
@@ -126,16 +126,17 @@ No * busca_bin_rec_arvore(Palavra * arvore, No * no, char* e){
 	return NULL;
 }
 
-No * busca_bin_arvore(Palavra * arvore, char* e){
+No * busca_bin_arvore(ArvorePalavra * arvore, char* e){
 	arvore->comparacoes = 0;
 	return busca_bin_rec_arvore(arvore, arvore->raiz, e);	
 }
 
-No * insere_ord_rec_arvore(Palavra * arvore, No * raiz, char* e, int linha){
+No * insere_ord_rec_arvore(ArvorePalavra * arvore, No * raiz, char* e, int linha){
 
 	if(raiz){
 
 		int cmp = strcmp(e, raiz->palavra);
+		arvore->comparacoes++; 
 
 		if(cmp != 0){
 
@@ -169,7 +170,7 @@ No * insere_ord_rec_arvore(Palavra * arvore, No * raiz, char* e, int linha){
 	return novo;
 }
 
-Boolean insere_ord_arvore(Palavra * arvore, char* e, int linha){
+Boolean insere_ord_arvore(ArvorePalavra * arvore, char* e, int linha){
 
 	arvore->raiz = insere_ord_rec_arvore(arvore, arvore->raiz, e, linha);
 
@@ -205,7 +206,7 @@ No * encontra_pai_ord_arvore(No * raiz, No * no){
 	return NULL;
 }
 
-Boolean remove_ord_arvore(Palavra * arvore, No * no){
+Boolean remove_ord_arvore(ArvorePalavra * arvore, No * no){
 
 	Boolean retorno;
 	char* valor_promovido;
@@ -252,6 +253,21 @@ int altura_arvore(No * no){
 
 		return max_arvore(altura_arvore(no->esq), altura_arvore(no->dir)) + 1;
 	}
-
+	
 	return -1;
+}
+
+static void destroi_rec_arvore(No * no){
+    if(no){
+        destroi_rec_arvore(no->esq);
+        destroi_rec_arvore(no->dir);
+        free(no->palavra);
+        free(no->linhas);
+        free(no);
+    }
+}
+
+void destroi_arvore(ArvorePalavra * arvore){
+    destroi_rec_arvore(arvore->raiz);
+    free(arvore);
 }
